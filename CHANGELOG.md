@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.6](https://github.com/jpe-ansible/ansible-ai-agents/compare/v1.3.5...v1.3.6) (2026-12-05)
+
+
+### Bug Fixes
+
+* **hermes_runtime:** keep a consumer's guest proxy off controller tasks ([#100](https://github.com/jpe-ansible/ansible-ai-agents/issues/100)) ([a9f8daa](https://github.com/jpe-ansible/ansible-ai-agents/commit/a9f8daa8e6e543d508ed1831fc59fe9fbbcb4635))
+
 ## [1.3.5](https://github.com/jpe-ansible/ansible-ai-agents/compare/v1.3.4...v1.3.5) (2026-12-05)
 
 
