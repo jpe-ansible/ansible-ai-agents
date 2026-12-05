@@ -6,6 +6,7 @@
     state: directory
     mode: "0755"
   delegate_to: localhost
+  environment: "{{ hermes_runtime_controller_environment }}"
   run_once: true
   become: false
   # Controller-only cache writes, so a check run proves the fetch and unpack too.
@@ -23,6 +24,7 @@
   # A slow download fails this task by name instead of spending the whole run's time budget.
   timeout: "{{ hermes_runtime_plugin_archive_timeout }}"
   delegate_to: localhost
+  environment: "{{ hermes_runtime_controller_environment }}"
   run_once: true
   become: false
   # Controller-only cache writes, so a check run proves the fetch and unpack too.
@@ -40,6 +42,7 @@
       - "{{ hermes_runtime_plugin_archive.archive_subdir }}"
     creates: "{{ hermes_runtime_plugin_controller_dir }}/source/{{ hermes_runtime_plugin_archive.archive_subdir }}"
   delegate_to: localhost
+  environment: "{{ hermes_runtime_controller_environment }}"
   run_once: true
   become: false
   # Controller-only cache writes, so a check run proves the fetch and unpack too.

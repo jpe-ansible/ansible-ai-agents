@@ -25,6 +25,7 @@
       - "{{ hermes_runtime_repo_url }}"
       - "refs/tags/{{ hermes_runtime_version_tag }}^{}"
   delegate_to: localhost
+  environment: "{{ hermes_runtime_controller_environment }}"
   become: false
   changed_when: false
   check_mode: false
