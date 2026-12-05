@@ -28,6 +28,9 @@
   become: false
   changed_when: false
   check_mode: false
+  vars:
+    # An inherited ansible_become connection var outranks the become keyword.
+    ansible_become: false
   register: hermes_runtime_tag_commit
   when: not hermes_runtime_bin_stat.stat.exists
 
