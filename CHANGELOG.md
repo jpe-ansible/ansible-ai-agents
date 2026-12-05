@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.5](https://github.com/jpe-ansible/ansible-ai-agents/compare/v1.3.4...v1.3.5) (2026-12-05)
+
+
+### Bug Fixes
+
+* **hermes_runtime:** run the installer tag lookup without become on the controller ([#97](https://github.com/jpe-ansible/ansible-ai-agents/issues/97)) ([99ffc75](https://github.com/jpe-ansible/ansible-ai-agents/commit/99ffc7599b03c76cc7953f0fdf33ff88032b7dde))
+
 ## [1.3.4](https://github.com/jpe-ansible/ansible-ai-agents/compare/v1.3.3...v1.3.4) (2026-12-05)
 
 
