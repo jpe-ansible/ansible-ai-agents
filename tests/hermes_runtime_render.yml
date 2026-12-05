@@ -26,6 +26,8 @@
             hermes_runtime_install_tasks | map(attribute='name') | list ==
             [
               'Fetch the pinned Hermes installer with checksum verification',
+              'Check for an installed Hermes CLI',
+              'Resolve the release tag\'s commit for the installer',
               'Run the verified installer for a missing Hermes CLI',
               'Find installer state under root\'s Hermes home',
               'Remove installer state under root\'s Hermes home',
@@ -125,6 +127,10 @@
           - "'hermes_runtime_python_stale | default(false)' in hermes_runtime_upgrade_task.when[0]"
           - hermes_runtime_upgrade_task.when[1] == hermes_runtime_check_mode_guard
           - "'--branch' not in hermes_runtime_upgrade_task['ansible.builtin.command'].argv"
+          - "'--branch' not in hermes_runtime_initial_install_task['ansible.builtin.command'].argv"
+          - >-
+            "'--commit', hermes_runtime_tag_commit.stdout.split()[0]," in
+            hermes_runtime_initial_install_task['ansible.builtin.command'].argv
           - "'repository' not in hermes_runtime_upgrade_task.loop"
           - >-
             "'--dir', hermes_runtime_install_dir," in

@@ -9,12 +9,35 @@
     group: root
     mode: "0644"
 
+- name: Check for an installed Hermes CLI
+  ansible.builtin.stat:
+    path: "{{ hermes_runtime_bin }}"
+  register: hermes_runtime_bin_stat
+
+# The installer's --branch takes a branch name and --commit a commit on its default
+# branch, so the release tag is peeled to the commit it names.
+- name: Resolve the release tag's commit for the installer
+  ansible.builtin.command:
+    argv:
+      - git
+      - ls-remote
+      - --exit-code
+      - "{{ hermes_runtime_repo_url }}"
+      - "refs/tags/{{ hermes_runtime_version_tag }}^{}"
+  delegate_to: localhost
+  become: false
+  changed_when: false
+  check_mode: false
+  register: hermes_runtime_tag_commit
+  when: not hermes_runtime_bin_stat.stat.exists
+
 - name: Run the verified installer for a missing Hermes CLI
+  when: not hermes_runtime_bin_stat.stat.exists
   become: true
   ansible.builtin.command:
     argv: >-
       {{ ['bash', hermes_runtime_installer_path, '--dir', hermes_runtime_install_dir,
-          '--hermes-home', hermes_runtime_hermes_home, '--branch', hermes_runtime_version_tag,
+          '--hermes-home', hermes_runtime_hermes_home, '--commit', hermes_runtime_tag_commit.stdout.split()[0],
           '--skip-setup', '--non-interactive', '--skip-computer-use']
          + (['--skip-browser'] if hermes_runtime_installer_skip_browser | bool else []) }}
     creates: "{{ hermes_runtime_bin }}"

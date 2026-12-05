@@ -217,7 +217,9 @@ argument_specs:
       hermes_runtime_version_tag:
         type: str
         description:
-          - Release tag used by the installer and source checkout; defaults to the selected version.
+          - >-
+            Release tag; the installer is pinned to the commit it names and the source
+            checkout to the tag. Defaults to the selected version.
       hermes_runtime_repo_url: *hermes_runtime_repo_url
       hermes_runtime_installer_url: *hermes_runtime_installer_url
       hermes_runtime_installer_sha256: *hermes_runtime_installer_sha256
