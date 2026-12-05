@@ -25,6 +25,13 @@ hermes_runtime_gateway_after_user_manager: false
 hermes_runtime_plugins: []
 # Seconds one plugin archive download may take before the fetch task fails for that host.
 hermes_runtime_plugin_archive_timeout: 600
+# Environment for tasks delegated to the controller. A consumer that sets a guest's proxy
+# variables on the role must not route the controller's own downloads through that proxy.
+hermes_runtime_controller_environment:
+  http_proxy: ""
+  https_proxy: ""
+  HTTP_PROXY: ""
+  HTTPS_PROXY: ""
 # Controller directory that keeps fetched plugin archives, one subdirectory per archive checksum.
 hermes_runtime_plugin_controller_cache_dir: "{{ lookup('ansible.builtin.env', 'HOME') }}/.cache/hermes-runtime/plugins"
 hermes_runtime_plugin_homes: []

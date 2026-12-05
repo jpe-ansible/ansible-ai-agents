@@ -126,6 +126,11 @@
           - hermes_runtime_version_condition in hermes_runtime_upgrade_task.when[0]
           - "'hermes_runtime_python_stale | default(false)' in hermes_runtime_upgrade_task.when[0]"
           - hermes_runtime_upgrade_task.when[1] == hermes_runtime_check_mode_guard
+          # A consumer's guest proxy variables must not reach the controller's tag lookup.
+          - >-
+            hermes_runtime_install_tasks | selectattr('delegate_to', 'defined')
+            | map(attribute='environment', default=none) | unique | list
+            == ['{' ~ '{ hermes_runtime_controller_environment }}']
           - "'--branch' not in hermes_runtime_upgrade_task['ansible.builtin.command'].argv"
           - "'--branch' not in hermes_runtime_initial_install_task['ansible.builtin.command'].argv"
           - >-
@@ -407,6 +412,10 @@
             hermes_runtime_controller_tasks | map(attribute='vars.ansible_become', default=none)
             | unique | list == [false]
           - hermes_runtime_controller_tasks | map(attribute='check_mode', default=none) | unique | list == [false]
+          # A consumer's guest proxy variables must not reach the controller's downloads.
+          - >-
+            hermes_runtime_controller_tasks | map(attribute='environment', default=none) | unique | list
+            == ['{' ~ '{ hermes_runtime_controller_environment }}']
           - hermes_runtime_prepare_include.when is not defined
 
           - >-
@@ -483,6 +492,9 @@
           archive_subdir: example-plugin
         hermes_runtime_plugin_archive_timeout: 60
         hermes_runtime_plugin_controller_dir: "{{ hermes_runtime_archive_fixture.path }}/cache"
+        hermes_runtime_controller_environment: >-
+          {{ (lookup('file', playbook_dir ~ '/../roles/hermes_runtime/defaults/main.yml')
+              | from_yaml).hermes_runtime_controller_environment }}
 
     - name: Inspect the unpacked plugin
       ansible.builtin.stat:
