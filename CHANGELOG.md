@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.4](https://github.com/jpe-ansible/ansible-ai-agents/compare/v1.3.3...v1.3.4) (2026-12-05)
+
+
+### Bug Fixes
+
+* **hermes_runtime:** pin the installer to the release commit ([#94](https://github.com/jpe-ansible/ansible-ai-agents/issues/94)) ([fb11189](https://github.com/jpe-ansible/ansible-ai-agents/commit/fb11189a8fe660ad5a1649d6b0f4cf396261984e))
+
 ## [1.3.3](https://github.com/jpe-ansible/ansible-ai-agents/compare/v1.3.2...v1.3.3) (2026-11-17)
 
 
