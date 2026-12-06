@@ -53,7 +53,9 @@
               'Assert the installed CLI reports the pinned release',
               'Read the Python minor of the Hermes runtime virtualenv after install',
               'Assert the runtime virtualenv runs the PM-pinned Python',
-              'Publish the PM-selected runtime virtualenv'
+              'Publish the PM-selected runtime virtualenv',
+              'Read the PM-managed uv for the service home',
+              'Publish the PM-managed uv'
             ]
 
     - name: Select Hermes install and verification tasks
@@ -374,6 +376,26 @@
           - hermes_runtime_state_owner_task['ansible.builtin.file'].recurse == true
           - hermes_runtime_state_owner_task.loop == ['installs', 'tools']
           - hermes_runtime_state_owner_task.when == hermes_runtime_root_find_task.when
+
+    - name: Assert the PM-managed uv is resolved by upstream PM and published
+      vars:
+        hermes_runtime_uv_probe_task: >-
+          {{ hermes_runtime_install_tasks |
+          selectattr('name', 'equalto', 'Read the PM-managed uv for the service home') |
+          first }}
+        hermes_runtime_uv_publish_task: >-
+          {{ hermes_runtime_install_tasks |
+          selectattr('name', 'equalto', 'Publish the PM-managed uv') |
+          first }}
+      ansible.builtin.assert:
+        quiet: true
+        that:
+          - "'pm._uv import _toolchain' in hermes_runtime_uv_probe_task['ansible.builtin.command'].argv[2]"
+          - "'realize=False' in hermes_runtime_uv_probe_task['ansible.builtin.command'].argv[2]"
+          - hermes_runtime_uv_probe_task['ansible.builtin.command'].chdir == '{' ~ '{ hermes_runtime_install_dir }}'
+          - hermes_runtime_uv_probe_task.environment.HERMES_HOME == '{' ~ '{ hermes_runtime_hermes_home }}'
+          - hermes_runtime_uv_probe_task.check_mode == false
+          - "'hermes_runtime_uv_bin' in hermes_runtime_uv_publish_task['ansible.builtin.set_fact']"
 
     - name: Assert the service user owns its Hermes home directory without recursing
       vars:
