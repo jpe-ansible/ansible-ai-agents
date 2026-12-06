@@ -247,6 +247,17 @@
   loop: [installs, tools]
   when: hermes_runtime_hermes_home != '/root/.hermes'
 
+# The root-run installer's stage_config (scripts/install.sh) creates these 0755; the service user writes them.
+- name: Give the service user the state directories the installer creates
+  become: true
+  ansible.builtin.file:
+    path: "{{ hermes_runtime_hermes_home }}/{{ item }}"
+    state: directory
+    owner: "{{ hermes_runtime_user }}"
+    mode: "0755"
+  loop: [cron, sessions, logs, pairing, hooks, image_cache, audio_cache, memories, skills]
+  when: hermes_runtime_hermes_home != '/root/.hermes'
+
 # Launches stop retrying an unfinished dependency repair after a few attempts; upstream's remedy is `hermes pm repair`.
 # The root-run installer writes the build-metadata stamp 0600; the service user's PM and version reads need it.
 - name: Check the Hermes install stamp
