@@ -35,5 +35,5 @@ hermes_runtime_controller_environment:
 # Controller directory that keeps fetched plugin archives, one subdirectory per archive checksum.
 hermes_runtime_plugin_controller_cache_dir: "{{ lookup('ansible.builtin.env', 'HOME') }}/.cache/hermes-runtime/plugins"
 hermes_runtime_plugin_homes: []
-# Managed uv that the upstream installer places under the HERMES_HOME of the root account it runs as.
+# Fallback uv path; install publishes the PM-managed uv for the service home over it.
 hermes_runtime_uv_bin: /root/.hermes/bin/uv
