@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.8](https://github.com/jpe-ansible/ansible-ai-agents/compare/v1.3.7...v1.3.8) (2026-12-06)
+
+
+### Bug Fixes
+
+* **hermes_runtime:** give the service user its Hermes home directory ([#106](https://github.com/jpe-ansible/ansible-ai-agents/issues/106)) ([66e77ec](https://github.com/jpe-ansible/ansible-ai-agents/commit/66e77ece3f68e27aaf2f0f9bdc3a64abdc53e80d))
+
 ## [1.3.7](https://github.com/jpe-ansible/ansible-ai-agents/compare/v1.3.6...v1.3.7) (2026-12-06)
 
 
