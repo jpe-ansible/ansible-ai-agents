@@ -108,6 +108,24 @@
       [safe]
       	directory = {{ hermes_runtime_install_dir }}
 
+# The installer publishes its launcher inside the checkout and only repairs an existing
+# /usr/local/bin entry, so a first install links the configured CLI path to that launcher.
+# Upstream adopts a link that resolves into its checkout and keeps it current on update.
+- name: Check for the configured Hermes CLI path after the installer
+  ansible.builtin.stat:
+    path: "{{ hermes_runtime_bin }}"
+    follow: false
+  register: hermes_runtime_bin_after_install
+
+- name: Link a missing Hermes CLI path to the checkout launcher
+  become: true
+  ansible.builtin.file:
+    src: "{{ hermes_runtime_install_dir }}/.hermes/bin/hermes"
+    dest: "{{ hermes_runtime_bin }}"
+    state: link
+    force: false
+  when: not hermes_runtime_bin_after_install.stat.exists
+
 - name: Read Hermes CLI version before pinning
   become: true
   become_user: "{{ hermes_runtime_user }}"

@@ -34,6 +34,8 @@
               'Find checkout launchers bound to root\'s Hermes home',
               'Remove checkout launchers bound to root\'s Hermes home',
               'Trust the root-owned Hermes checkout in the system git config',
+              'Check for the configured Hermes CLI path after the installer',
+              'Link a missing Hermes CLI path to the checkout launcher',
               'Read Hermes CLI version before pinning',
               'Pin the Hermes checkout to the requested release tag',
               'Read the PM-pinned Python from the Hermes checkout',
@@ -293,6 +295,26 @@
             hermes_runtime_launcher_remove_task.loop ==
             '{' ~ '{ hermes_runtime_root_bound_launchers.files | default([]) }}'
           - hermes_runtime_launcher_remove_task.when == hermes_runtime_root_find_task.when
+
+    - name: Assert a missing CLI path links to the checkout's own launcher and never replaces an entry
+      vars:
+        hermes_runtime_link_task: >-
+          {{ hermes_runtime_install_tasks |
+          selectattr('name', 'equalto', 'Link a missing Hermes CLI path to the checkout launcher') | first }}
+        hermes_runtime_link_stat_task: >-
+          {{ hermes_runtime_install_tasks |
+          selectattr('name', 'equalto', 'Check for the configured Hermes CLI path after the installer') | first }}
+      ansible.builtin.assert:
+        quiet: true
+        that:
+          - hermes_runtime_link_task['ansible.builtin.file'].state == 'link'
+          - hermes_runtime_link_task['ansible.builtin.file'].force == false
+          - hermes_runtime_link_task['ansible.builtin.file'].dest == '{' ~ '{ hermes_runtime_bin }}'
+          - >-
+            hermes_runtime_link_task['ansible.builtin.file'].src
+            == '{' ~ '{ hermes_runtime_install_dir }}/.hermes/bin/hermes'
+          - hermes_runtime_link_stat_task['ansible.builtin.stat'].follow == false
+          - hermes_runtime_link_task.when == 'not hermes_runtime_bin_after_install.stat.exists'
 
     - name: Assert the service user's git trusts the Hermes checkout
       vars:
