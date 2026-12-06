@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.7](https://github.com/jpe-ansible/ansible-ai-agents/compare/v1.3.6...v1.3.7) (2026-12-06)
+
+
+### Bug Fixes
+
+* **hermes_runtime:** link a missing CLI path to the checkout launcher ([#103](https://github.com/jpe-ansible/ansible-ai-agents/issues/103)) ([91242d4](https://github.com/jpe-ansible/ansible-ai-agents/commit/91242d431616c2ae72f5f35f40acc3e9867a3881))
+
 ## [1.3.6](https://github.com/jpe-ansible/ansible-ai-agents/compare/v1.3.5...v1.3.6) (2026-12-05)
 
 
