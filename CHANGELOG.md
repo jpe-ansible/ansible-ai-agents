@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.10](https://github.com/jpe-ansible/ansible-ai-agents/compare/v1.3.9...v1.3.10) (2026-12-06)
+
+
+### Bug Fixes
+
+* **hermes_runtime:** give the service user the installer's state directories ([#112](https://github.com/jpe-ansible/ansible-ai-agents/issues/112)) ([713ea8a](https://github.com/jpe-ansible/ansible-ai-agents/commit/713ea8ae045fc8c4c92507376b09a84018868f0c))
+
 ## [1.3.9](https://github.com/jpe-ansible/ansible-ai-agents/compare/v1.3.8...v1.3.9) (2026-12-06)
 
 
