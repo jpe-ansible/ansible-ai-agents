@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.9](https://github.com/jpe-ansible/ansible-ai-agents/compare/v1.3.8...v1.3.9) (2026-12-06)
+
+
+### Bug Fixes
+
+* **hermes_runtime:** publish the PM-managed uv for the service home ([#109](https://github.com/jpe-ansible/ansible-ai-agents/issues/109)) ([7ae3815](https://github.com/jpe-ansible/ansible-ai-agents/commit/7ae3815e865fd81e536b1db86093b371f8b14075))
+
 ## [1.3.8](https://github.com/jpe-ansible/ansible-ai-agents/compare/v1.3.7...v1.3.8) (2026-12-06)
 
 
