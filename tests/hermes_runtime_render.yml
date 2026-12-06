@@ -43,6 +43,7 @@
               'Set the PM-pinned Python minor',
               'Flag a runtime virtualenv whose Python differs from the PM pin',
               'Install or upgrade Hermes when the checkout moved or its runtime Python is stale',
+              'Give the service user its Hermes home directory',
               'Give the service user its Hermes install and tool state',
               'Check the Hermes install stamp',
               'Let the service user read the Hermes install stamp',
@@ -373,6 +374,21 @@
           - hermes_runtime_state_owner_task['ansible.builtin.file'].recurse == true
           - hermes_runtime_state_owner_task.loop == ['installs', 'tools']
           - hermes_runtime_state_owner_task.when == hermes_runtime_root_find_task.when
+
+    - name: Assert the service user owns its Hermes home directory without recursing
+      vars:
+        hermes_runtime_home_owner_task: >-
+          {{ hermes_runtime_install_tasks |
+          selectattr('name', 'equalto', 'Give the service user its Hermes home directory') |
+          first }}
+      ansible.builtin.assert:
+        quiet: true
+        that:
+          - hermes_runtime_home_owner_task['ansible.builtin.file'].path == '{' ~ '{ hermes_runtime_hermes_home }}'
+          - hermes_runtime_home_owner_task['ansible.builtin.file'].owner == '{' ~ '{ hermes_runtime_user }}'
+          - "'recurse' not in hermes_runtime_home_owner_task['ansible.builtin.file']"
+          - hermes_runtime_home_owner_task['ansible.builtin.file'].mode == '0700'
+          - hermes_runtime_home_owner_task.when == hermes_runtime_root_find_task.when
 
     - name: Assert the runtime virtualenv Python is checked against the PM pin
       ansible.builtin.assert:

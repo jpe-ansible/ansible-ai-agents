@@ -227,6 +227,16 @@
     - not ansible_check_mode or hermes_runtime_installed_version_before_pin.rc == 0
 
 # The installer runs as root, so the tool and dependency state it writes under the service home is root-owned 0600.
+# The service home itself is root-owned 0700 when the installer creates it, so the user takes the directory too.
+- name: Give the service user its Hermes home directory
+  become: true
+  ansible.builtin.file:
+    path: "{{ hermes_runtime_hermes_home }}"
+    state: directory
+    owner: "{{ hermes_runtime_user }}"
+    mode: "0700"
+  when: hermes_runtime_hermes_home != '/root/.hermes'
+
 - name: Give the service user its Hermes install and tool state
   become: true
   ansible.builtin.file:
