@@ -45,6 +45,7 @@
               'Install or upgrade Hermes when the checkout moved or its runtime Python is stale',
               'Give the service user its Hermes home directory',
               'Give the service user its Hermes install and tool state',
+              'Give the service user the state directories the installer creates',
               'Check the Hermes install stamp',
               'Let the service user read the Hermes install stamp',
               'Find unfinished Hermes dependency repairs',
@@ -376,6 +377,23 @@
           - hermes_runtime_state_owner_task['ansible.builtin.file'].recurse == true
           - hermes_runtime_state_owner_task.loop == ['installs', 'tools']
           - hermes_runtime_state_owner_task.when == hermes_runtime_root_find_task.when
+
+    - name: Assert the service user owns the state directories the installer creates
+      vars:
+        hermes_runtime_installer_dirs_task: >-
+          {{ hermes_runtime_install_tasks |
+          selectattr('name', 'equalto', 'Give the service user the state directories the installer creates') |
+          first }}
+      ansible.builtin.assert:
+        quiet: true
+        that:
+          - hermes_runtime_installer_dirs_task['ansible.builtin.file'].owner == '{' ~ '{ hermes_runtime_user }}'
+          - "'recurse' not in hermes_runtime_installer_dirs_task['ansible.builtin.file']"
+          - hermes_runtime_installer_dirs_task['ansible.builtin.file'].mode == '0755'
+          - >-
+            hermes_runtime_installer_dirs_task.loop
+            == ['cron', 'sessions', 'logs', 'pairing', 'hooks', 'image_cache', 'audio_cache', 'memories', 'skills']
+          - hermes_runtime_installer_dirs_task.when == hermes_runtime_root_find_task.when
 
     - name: Assert the PM-managed uv is resolved by upstream PM and published
       vars:
