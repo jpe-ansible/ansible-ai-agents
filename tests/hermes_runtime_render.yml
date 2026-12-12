@@ -17,6 +17,8 @@
           {{ lookup('file', playbook_dir ~ '/../roles/hermes_runtime/tasks/install.yml') | from_yaml }}
         hermes_runtime_main_tasks: >-
           {{ lookup('file', playbook_dir ~ '/../roles/hermes_runtime/tasks/main.yml') | from_yaml }}
+        hermes_runtime_uv_tasks: >-
+          {{ lookup('file', playbook_dir ~ '/../roles/hermes_runtime/tasks/uv.yml') | from_yaml }}
 
     - name: Assert install task order
       ansible.builtin.assert:
@@ -55,8 +57,7 @@
               'Read the Python minor of the Hermes runtime virtualenv after install',
               'Assert the runtime virtualenv runs the PM-pinned Python',
               'Publish the PM-selected runtime virtualenv',
-              'Read the PM-managed uv for the service home',
-              'Publish the PM-managed uv'
+              'Resolve the PM-managed uv'
             ]
 
     - name: Select Hermes install and verification tasks
@@ -398,11 +399,11 @@
     - name: Assert the PM-managed uv is resolved by upstream PM and published
       vars:
         hermes_runtime_uv_probe_task: >-
-          {{ hermes_runtime_install_tasks |
+          {{ hermes_runtime_uv_tasks |
           selectattr('name', 'equalto', 'Read the PM-managed uv for the service home') |
           first }}
         hermes_runtime_uv_publish_task: >-
-          {{ hermes_runtime_install_tasks |
+          {{ hermes_runtime_uv_tasks |
           selectattr('name', 'equalto', 'Publish the PM-managed uv') |
           first }}
       ansible.builtin.assert:
@@ -414,6 +415,9 @@
           - hermes_runtime_uv_probe_task.environment.HERMES_HOME == '{' ~ '{ hermes_runtime_hermes_home }}'
           - hermes_runtime_uv_probe_task.check_mode == false
           - "'hermes_runtime_uv_bin' in hermes_runtime_uv_publish_task['ansible.builtin.set_fact']"
+          - >-
+            (hermes_runtime_install_tasks | selectattr('name', 'equalto', 'Resolve the PM-managed uv') |
+            first)['ansible.builtin.import_tasks'] == 'uv.yml'
 
     - name: Assert the service user owns its Hermes home directory without recursing
       vars:
