@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.12](https://github.com/jpe-ansible/ansible-ai-agents/compare/v1.3.11...v1.3.12) (2026-12-12)
+
+
+### Bug Fixes
+
+* **release:** publish releases instead of leaving them as drafts ([#118](https://github.com/jpe-ansible/ansible-ai-agents/issues/118)) ([7dc7aa0](https://github.com/jpe-ansible/ansible-ai-agents/commit/7dc7aa04bf38f933d7e247af60880a939d21116c))
+
 ## [1.3.11](https://github.com/jpe-ansible/ansible-ai-agents/compare/v1.3.10...v1.3.11) (2026-12-12)
 
 
