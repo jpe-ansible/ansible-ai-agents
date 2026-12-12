@@ -1,0 +1,29 @@
+---
+# Resolves the PM-managed uv for the service home and publishes it as hermes_runtime_uv_bin.
+# install.yml imports this file. A caller whose run skips the install tasks (a --tags run that
+# reaches plugins.yml) imports it alone, so plugin installs use the real uv path.
+- name: Read the PM-managed uv for the service home
+  become: true
+  # Upstream PM's own resolver names the pinned uv in the store this install uses; a read-only probe installs nothing.
+  ansible.builtin.command:
+    argv:
+      - python3
+      - -c
+      - >-
+        from pm._uv import _toolchain; tools = _toolchain(realize=False);
+        print(tools[0] if tools else '')
+    chdir: "{{ hermes_runtime_install_dir }}"
+  environment:
+    HERMES_HOME: "{{ hermes_runtime_hermes_home }}"
+  check_mode: false
+  changed_when: false
+  register: hermes_runtime_pm_uv
+  when:
+    - not (ansible_check_mode and (hermes_runtime_checkout | default({})) is changed)
+    - not ansible_check_mode or (hermes_runtime_installed_version_before_pin | default(dict(rc=0))).rc == 0
+
+- name: Publish the PM-managed uv
+  ansible.builtin.set_fact:
+    hermes_runtime_uv_bin: "{{ hermes_runtime_pm_uv.stdout | trim }}"
+  when:
+    - hermes_runtime_pm_uv.stdout | default('') | trim | length > 0
