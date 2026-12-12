@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.11](https://github.com/jpe-ansible/ansible-ai-agents/compare/v1.3.10...v1.3.11) (2026-12-12)
+
+
+### Bug Fixes
+
+* **hermes_runtime:** resolve the PM-managed uv in its own task file ([#115](https://github.com/jpe-ansible/ansible-ai-agents/issues/115)) ([925613c](https://github.com/jpe-ansible/ansible-ai-agents/commit/925613cee5934a7067fd0ae9d093d4bd27d6f81b))
+
 ## [1.3.10](https://github.com/jpe-ansible/ansible-ai-agents/compare/v1.3.9...v1.3.10) (2026-12-06)
 
 
