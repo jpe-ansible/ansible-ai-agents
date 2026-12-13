@@ -3,9 +3,10 @@ name: CI Gate
 
 on:
   pull_request:
+    branches: [main]
     types: [opened, synchronize, reopened]
   push:
-    branches: [develop, main]
+    branches: [main]
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
@@ -16,66 +17,22 @@ permissions:
   pull-requests: read
 
 jobs:
-  ci:
-    name: Ansible CI
-    uses: JacobPEvans/.github/.github/workflows/_ansible-ci.yml@v1
+  collection-ci:
+    permissions:
+      contents: read
+      pull-requests: read
+    uses: jpe-ansible/.github/.github/workflows/_collection-ci.yml@v0
     with:
-      molecule: false
-
-  pre-commit:
-    name: Pre-commit
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
-        with:
-          python-version: "3.14"
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: "latest"
-
-      - name: Install pre-commit
-        run: uv tool install pre-commit
-
-      - name: Run pre-commit hooks
-        run: SKIP=ansible-lint pre-commit run --all-files --show-diff-on-failure
-
-  contract:
-    name: Roster and runtime contracts
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-
-      - name: Set up Python
-        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7
-        with:
-          python-version: "3.14"
-
-      - name: Install uv
-        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: "latest"
-
-      - name: Install Ansible Core
-        run: uv pip install --system ansible-core
-
-      - name: Run roster contract test
-        run: ansible-playbook -i examples/inventory.yml tests/contract.yml
-
-      - name: Run Hermes runtime render test
-        run: ansible-playbook -i examples/inventory.yml tests/hermes_runtime_render.yml
+      molecule_enabled: false
+      repository_test_command: |
+        python3 -m venv .venv
+        .venv/bin/python -m pip install --disable-pip-version-check ansible-core
+        .venv/bin/ansible-playbook -i examples/inventory.yml tests/contract.yml
+        .venv/bin/ansible-playbook -i examples/inventory.yml tests/hermes_runtime_render.yml
 
   gate:
     name: Merge Gate
-    needs: [ci, pre-commit, contract]
+    needs: [collection-ci]
     if: ${{ always() && !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 5

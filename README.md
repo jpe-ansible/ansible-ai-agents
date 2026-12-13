@@ -1,5 +1,16 @@
 # Ansible AI Agents
 
+[![CI][ci-badge]][ci-link]
+[![Release][release-badge]][release-link]
+[![License][license-badge]][license-link]
+
+[ci-badge]: https://github.com/jpe-ansible/ansible-ai-agents/actions/workflows/ci-gate.yml/badge.svg?branch=main
+[ci-link]: https://github.com/jpe-ansible/ansible-ai-agents/actions/workflows/ci-gate.yml?query=branch%3Amain
+[release-badge]: https://img.shields.io/github/v/release/jpe-ansible/ansible-ai-agents?sort=semver
+[release-link]: https://github.com/jpe-ansible/ansible-ai-agents/releases
+[license-badge]: https://img.shields.io/github/license/jpe-ansible/ansible-ai-agents
+[license-link]: LICENSE
+
 The `dryvist.ai_agents` collection defines a roster contract and a generic Hermes
 runtime role for separately identified AI agents.
 
