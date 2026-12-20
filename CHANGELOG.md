@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.13](https://github.com/jpe-ansible/ansible-ai-agents/compare/v1.3.12...v1.3.13) (2026-12-20)
+
+
+### Bug Fixes
+
+* **hermes_runtime:** pin the Hermes checkout without a shallow fetch ([#122](https://github.com/jpe-ansible/ansible-ai-agents/issues/122)) ([1c9a878](https://github.com/jpe-ansible/ansible-ai-agents/commit/1c9a8780f6ca58f6bdca9c34b5262bd655f90b39))
+
 ## [1.3.12](https://github.com/jpe-ansible/ansible-ai-agents/compare/v1.3.11...v1.3.12) (2026-12-12)
 
 
