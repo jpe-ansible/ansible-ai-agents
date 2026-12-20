@@ -147,7 +147,7 @@
     dest: "{{ hermes_runtime_install_dir }}"
     version: "{{ hermes_runtime_version_tag }}"
     refspec: "+refs/tags/{{ hermes_runtime_version_tag }}:refs/tags/{{ hermes_runtime_version_tag }}"
-    # No depth: with depth set, ansible-core 2.21.6+ crashes updating a tag checkout that lacks
+    # No depth: with depth set, ansible-core 2.21.6+ crashes updating an existing tag checkout that lacks
     # refs/remotes/origin/HEAD (ansible/ansible#87881).
     force: true
   register: hermes_runtime_checkout
