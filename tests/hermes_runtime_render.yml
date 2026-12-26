@@ -390,7 +390,7 @@
         that:
           - hermes_runtime_installer_dirs_task['ansible.builtin.file'].owner == '{' ~ '{ hermes_runtime_user }}'
           - "'recurse' not in hermes_runtime_installer_dirs_task['ansible.builtin.file']"
-          - hermes_runtime_installer_dirs_task['ansible.builtin.file'].mode == '0755'
+          - hermes_runtime_installer_dirs_task['ansible.builtin.file'].mode == '0700'
           - >-
             hermes_runtime_installer_dirs_task.loop
             == ['cron', 'sessions', 'logs', 'pairing', 'hooks', 'image_cache', 'audio_cache', 'memories', 'skills']

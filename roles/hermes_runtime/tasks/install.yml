@@ -248,14 +248,15 @@
   loop: [installs, tools]
   when: hermes_runtime_hermes_home != '/root/.hermes'
 
-# The root-run installer's stage_config (scripts/install.sh) creates these 0755; the service user writes them.
+# The root-run installer's stage_config (scripts/install.sh) creates these; the service user writes them.
+# Hermes itself keeps them owner-only.
 - name: Give the service user the state directories the installer creates
   become: true
   ansible.builtin.file:
     path: "{{ hermes_runtime_hermes_home }}/{{ item }}"
     state: directory
     owner: "{{ hermes_runtime_user }}"
-    mode: "0755"
+    mode: "0700"
   loop: [cron, sessions, logs, pairing, hooks, image_cache, audio_cache, memories, skills]
   when: hermes_runtime_hermes_home != '/root/.hermes'
 
