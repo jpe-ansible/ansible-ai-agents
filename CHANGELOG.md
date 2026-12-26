@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.3.14](https://github.com/jpe-ansible/ansible-ai-agents/compare/v1.3.13...v1.3.14) (2026-12-26)
+
+
+### Bug Fixes
+
+* **hermes_runtime:** keep the state directories owner-only ([#125](https://github.com/jpe-ansible/ansible-ai-agents/issues/125)) ([471fffa](https://github.com/jpe-ansible/ansible-ai-agents/commit/471fffa300662d17c2b8582b1bf0a180a4e65710))
+
 ## [1.3.13](https://github.com/jpe-ansible/ansible-ai-agents/compare/v1.3.12...v1.3.13) (2026-12-20)
 
 
