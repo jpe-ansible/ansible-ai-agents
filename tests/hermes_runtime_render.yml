@@ -513,6 +513,17 @@
         that:
           - hermes_runtime_units_task.when == hermes_runtime_check_mode_guard
 
+    - name: Assert an empty dashboard unit path skips the dashboard tasks and only those
+      ansible.builtin.assert:
+        quiet: true
+        that:
+          - >-
+            (item.when | default('')) ==
+            ('hermes_runtime_dashboard_unit_path | length > 0' if 'dashboard' in item.name else '')
+      loop: "{{ lookup('file', playbook_dir ~ '/../roles/hermes_runtime/tasks/units.yml') | from_yaml }}"
+      loop_control:
+        label: "{{ item.name }}"
+
 - name: Prepare a plugin archive on the controller in check mode under an inherited become var
   hosts: localhost
   gather_facts: false

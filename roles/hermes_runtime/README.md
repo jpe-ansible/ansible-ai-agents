@@ -36,7 +36,7 @@ support the upstream installer and systemd.
 | `hermes_runtime_restart_sec` | string | yes | Delay before a restart. |
 | `hermes_runtime_systemd_unit_dir` | path | no | Unit directory used by default unit paths. |
 | `hermes_runtime_gateway_unit_path` | path | no | Gateway unit destination. |
-| `hermes_runtime_dashboard_unit_path` | path | no | Dashboard unit destination. |
+| `hermes_runtime_dashboard_unit_path` | path | no | Dashboard unit destination; empty deploys and starts no dashboard. |
 | `hermes_runtime_gateway_restart_handler` | string | no | Handler notified when the gateway unit changes. |
 | `hermes_runtime_dashboard_restart_handler` | string | no | Handler notified when the dashboard unit changes. |
 | `hermes_runtime_unit_on_failure` | string | no | Optional `OnFailure` unit for both services; defaults to empty. |

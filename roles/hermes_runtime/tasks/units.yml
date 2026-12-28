@@ -18,6 +18,7 @@
     group: root
     mode: "0644"
   notify: "{{ hermes_runtime_dashboard_restart_handler }}"
+  when: hermes_runtime_dashboard_unit_path | length > 0
 
 - name: Enable and start the Hermes gateway
   become: true
@@ -34,3 +35,4 @@
     state: started
     enabled: true
     daemon_reload: true
+  when: hermes_runtime_dashboard_unit_path | length > 0

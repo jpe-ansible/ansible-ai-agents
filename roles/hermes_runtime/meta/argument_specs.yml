@@ -118,7 +118,7 @@ argument_specs:
       hermes_runtime_dashboard_unit_path: &hermes_runtime_dashboard_unit_path
         type: path
         description:
-          - Destination path for the dashboard unit.
+          - Destination path for the dashboard unit. An empty path deploys and starts no dashboard.
       hermes_runtime_gateway_restart_handler: &hermes_runtime_gateway_restart_handler
         type: str
         description:
