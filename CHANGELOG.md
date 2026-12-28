@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.0](https://github.com/jpe-ansible/ansible-ai-agents/compare/v1.3.14...v1.4.0) (2026-12-28)
+
+
+### Features
+
+* **hermes_runtime:** allow a gateway without a dashboard service ([#127](https://github.com/jpe-ansible/ansible-ai-agents/issues/127)) ([d0cd74c](https://github.com/jpe-ansible/ansible-ai-agents/commit/d0cd74c5d410004d53b12234c24ffc71d2fe0a6f))
+
 ## [1.3.14](https://github.com/jpe-ansible/ansible-ai-agents/compare/v1.3.13...v1.3.14) (2026-12-26)
 
 
